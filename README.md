@@ -1,0 +1,45 @@
+# 居服員 LINE 打卡系統（教學版）
+
+居服員（居家服務員）每天要到不同個案家裡服務。這套系統讓居服員在 LINE 裡打開網頁、看到自己的班表，到了案家用手機 GPS 打上班卡、下班卡。
+
+```
+手機 LINE ──▶ 前端網頁（React）──▶ 後端 API（ASP.NET Core）──▶ 資料庫（SQL Server）
+                                         ▲
+LINE 平台 ── Webhook（有人傳訊息給 Bot）──┘
+```
+
+## 資料夾
+
+| 資料夾 | 內容 |
+|---|---|
+| `frontend/` | 前端網頁：React + Vite |
+| `backend/` | 後端 API：ASP.NET Core (.NET 10) |
+| `db/` | 建立資料庫的 SQL |
+| `docs/` | 講義，照順序做 |
+
+## 講義
+
+1. [環境安裝](docs/01-環境安裝.md)：上課前先裝好
+2. [第一次執行](docs/02-第一次執行.md)：第 1 堂
+3. [LINE Bot 與 Webhook](docs/03-LINE-Bot.md)：第 3 堂
+4. [LIFF：在 LINE 裡開網頁](docs/04-LIFF.md)：第 4 堂
+
+課程安排請看 [課程大綱](docs/00-課程大綱.md)。
+
+## 快速啟動（環境都裝好之後）
+
+```powershell
+# 1. 每次上課前：重設示範班表
+cd db
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i 02-reset-demo.sql
+
+# 2. 開一個終端機視窗：啟動後端
+cd backend
+dotnet run --project CareCheckinApi --launch-profile http
+
+# 3. 再開一個終端機視窗：啟動前端
+cd frontend
+npm run dev
+```
+
+用瀏覽器打開 <http://localhost:5173>。

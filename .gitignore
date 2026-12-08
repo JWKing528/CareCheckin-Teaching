@@ -1,0 +1,11 @@
+# 各子資料夾另有自己的 .gitignore，這裡只放共用的
+node_modules/
+dist/
+bin/
+obj/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.claude/
+*.user
+.env.local
