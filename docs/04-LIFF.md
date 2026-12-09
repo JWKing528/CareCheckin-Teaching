@@ -67,7 +67,7 @@
    VITE_LIFF_ID=1234567890-AbCdEfGh
    VITE_FAKE_GPS=false
    ```
-3. **重新啟動前端和後端**（Ctrl + C，再啟動）
+3. **重新啟動前端和後端**（前端：終端機按 Ctrl + C 再 `npm run dev`；後端：Visual Studio 按 Shift + F5 再按 F5）
 4. 確認 ngrok 也開著
 
 ## 步驟 4：用手機打開

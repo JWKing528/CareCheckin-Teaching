@@ -61,7 +61,7 @@ https://你的名字.ngrok-free.app  ──ngrok 通道──▶  你筆電的 l
 
 > 🔒 這兩個值是機密。有了它們，別人就可以假冒你的 Bot 發訊息。不要貼到群組，也不要上傳到網路上。
 
-改完後，**把後端停掉（Ctrl + C）再重新 `dotnet run`**，新的設定才會生效。前端也要啟動。
+改完後，**把後端停掉（Visual Studio 按 Shift + F5）再重新按 F5**，新的設定才會生效。前端也要啟動。
 
 | 用途 | 機密 |
 |---|---|
@@ -81,7 +81,7 @@ https://你的名字.ngrok-free.app  ──ngrok 通道──▶  你筆電的 l
      ngrok config add-authtoken 你的authtoken
      ```
    - 左邊 **Domains** → 建立一個免費網域，例如 `xxxx.ngrok-free.app`。**這個網域以後都不會變**
-3. 開**第三個**終端機（後端和前端那兩個不要關）：
+3. 在 VS Code 再開**一個新的終端機**（按終端機右上角的 **+**；前端那個終端機和 Visual Studio 的後端都不要關）：
    ```powershell
    ngrok http 5173 --url=https://你的網域.ngrok-free.app
    ```
@@ -143,14 +143,15 @@ sqlcmd -S "(localdb)\MSSQLLocalDB" -E -d CareTeach -Q "UPDATE Care_LineBind SET 
 3. **處理事件**：`HandleEventAsync()`。把 `follow`（加好友）、文字訊息、postback 都轉成「指令」，再用 `switch` 決定要做什麼
 4. **回覆**：`_line.ReplyAsync()`，用 `replyToken` 呼叫 LINE 的 Reply API
 
-### 下中斷點（用 VS Code）
+### 下中斷點（用 Visual Studio 2022）
 
-1. 先把正在跑的後端停掉（Ctrl + C）
-2. 在 VS Code 打開 `LineWebhookController.cs`，在 `using var doc = JsonDocument.Parse(body);` 那一行左邊點一下，出現紅點
-3. 按 **F5** → 選 **C#** → 選 **CareCheckinApi**（如果有問 launch profile，選 `http`）
-4. 用手機傳一句話給 Bot → VS Code 停在中斷點
-5. 把滑鼠移到 `body` 上，看 LINE 送來的 JSON：裡面有 `type`、`message.text`、`source.userId`、`replyToken`
-6. 按 F5 繼續執行
+和 WinForm 除錯的方式一樣：
+
+1. 在 Visual Studio 打開 `Controllers\LineWebhookController.cs`，在 `using var doc = JsonDocument.Parse(body);` 那一行按 **F9**，出現紅點
+2. 確認後端是用 **F5**（偵錯模式）啟動的
+3. 用手機傳一句話給 Bot → Visual Studio 停在中斷點
+4. 把滑鼠移到 `body` 上，看 LINE 送來的 JSON：裡面有 `type`、`message.text`、`source.userId`、`replyToken`
+5. 按 **F10** 一行一行往下走，或按 **F5** 繼續執行
 
 > 中斷點停太久，LINE 會判定逾時。`replyToken` 也有使用期限，所以這次 Bot 可能不會回覆，這是正常的。
 

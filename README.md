@@ -13,7 +13,7 @@ LINE 平台 ── Webhook（有人傳訊息給 Bot）──┘
 | 資料夾 | 內容 |
 |---|---|
 | `frontend/` | 前端網頁：React + Vite |
-| `backend/` | 後端 API：ASP.NET Core (.NET 10) |
+| `backend/` | 後端 API：ASP.NET Core (.NET 8)，用 Visual Studio 2022 開啟 `CareCheckinApi.sln` |
 | `db/` | 建立資料庫的 SQL |
 | `docs/` | 講義，照順序做 |
 
@@ -33,7 +33,8 @@ LINE 平台 ── Webhook（有人傳訊息給 Bot）──┘
 cd db
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i 02-reset-demo.sql
 
-# 2. 開一個終端機視窗：啟動後端
+# 2. 啟動後端：用 Visual Studio 2022 開 backend/CareCheckinApi.sln，選 http 按 F5
+#    或用指令：
 cd backend
 dotnet run --project CareCheckinApi --launch-profile http
 
