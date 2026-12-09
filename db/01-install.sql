@@ -150,6 +150,13 @@ CREATE TABLE dbo.Care_LineBind (
 );
 GO
 
+-- 一位居服員只能綁一個 LINE 帳號（還沒綁定的 NULL 不受限制）
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'UX_Care_LineBind_EmpNo' AND object_id = OBJECT_ID('dbo.Care_LineBind'))
+    CREATE UNIQUE INDEX UX_Care_LineBind_EmpNo
+        ON dbo.Care_LineBind (chEmpNo)
+        WHERE chEmpNo IS NOT NULL;
+GO
+
 PRINT N'安裝完成';
 GO
 

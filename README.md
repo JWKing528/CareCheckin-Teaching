@@ -19,10 +19,11 @@ LINE 平台 ── Webhook（有人傳訊息給 Bot）──┘
 
 ## 講義
 
-1. [環境安裝](docs/01-環境安裝.md)：上課前先裝好
+1. [環境安裝](docs/01-環境安裝.md)：第 1 堂課前先裝好
 2. [第一次執行](docs/02-第一次執行.md)：第 1 堂
 3. [LINE Bot 與 Webhook](docs/03-LINE-Bot.md)：第 3 堂
 4. [LIFF：在 LINE 裡開網頁](docs/04-LIFF.md)：第 4 堂
+5. [圖解前後端](docs/05-圖解前後端.md)：用圖和比喻看懂整套系統（隨時可看）
 
 課程安排請看 [課程大綱](docs/00-課程大綱.md)。
 
@@ -30,7 +31,7 @@ LINE 平台 ── Webhook（有人傳訊息給 Bot）──┘
 
 ```powershell
 # 1. 第一次使用：在 SSMS 對 DB_BAMBOO 執行 db/01-install.sql
-#    每次上課前：在個案管理系統排好今天的班，用 db/03-check-schedule.sql 確認
+#    每堂課開始前：在個案管理系統排好今天的班（居服員的上班時段要在課堂時間內），用 db/03-check-schedule.sql 確認
 
 # 2. 啟動後端：用 Visual Studio 2022 開 backend/CareCheckinApi.sln，選 http 按 F5
 #    或用指令：
