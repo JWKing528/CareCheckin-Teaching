@@ -29,9 +29,8 @@ LINE 平台 ── Webhook（有人傳訊息給 Bot）──┘
 ## 快速啟動（環境都裝好之後）
 
 ```powershell
-# 1. 每次上課前：重設示範班表
-cd db
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i 02-reset-demo.sql
+# 1. 第一次使用：在 SSMS 對 DB_BAMBOO 執行 db/01-install.sql
+#    每次上課前：在個案管理系統排好今天的班，用 db/03-check-schedule.sql 確認
 
 # 2. 啟動後端：用 Visual Studio 2022 開 backend/CareCheckinApi.sln，選 http 按 F5
 #    或用指令：

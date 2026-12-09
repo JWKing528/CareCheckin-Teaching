@@ -6,18 +6,18 @@
 
 **LIFF**（LINE Front-end Framework）就是「在 LINE 裡面開的網頁」。和一般網頁比起來，它多了一個重要的能力：**知道現在是誰在用**。
 
-前三堂的身分是假的：後端 `DevMode` 直接把你當成 066001。真正上線時，後端要知道「按打卡的是哪一位居服員」。流程是：
+前三堂的身分是假的：後端 `DevMode` 直接把你當成 `DevEmpNo` 那位居服員。真正上線時，後端要知道「按打卡的是哪一位居服員」。流程是：
 
 ```
 ① 手機 LINE 打開 LIFF 網址
 ② 前端 liff.init() → 使用者已經登入 LINE → 取得 ID Token（一串加密過的身分證明）
 ③ 前端呼叫 API 時，在 header 帶上：Authorization: Bearer <ID Token>
 ④ 後端把 ID Token 送去 LINE 驗證 → LINE 回答：這是 userId = Uxxxx
-⑤ 後端用 userId 查 Care_LineBind → 員工編號 066001
-⑥ 用 066001 查班表、打卡
+⑤ 後端用 userId 查 Care_LineBind → 居服員編號（SerCardNo）
+⑥ 用這個編號查班表、打卡
 ```
 
-重點：**前端不會告訴後端「我是 066001」**，因為前端送什麼都可以造假。後端只相信 LINE 驗證過的身分。
+重點：**前端不會告訴後端「我是哪位居服員」**，因為前端送什麼都可以造假。後端只相信 LINE 驗證過的身分。
 
 對應的程式：
 
@@ -81,25 +81,23 @@
 
 按「上班打卡」，手機會詢問是否允許取得位置 → 允許。
 
-❌ 你應該會看到「距離案家 xxxx 公尺，超過允許範圍」，因為示範案家的座標不在教室。
+❌ 你應該會看到「距離案家 xxxx 公尺，超過允許範圍」，因為第 1 堂把案家座標設成了假 GPS 的位置，不在教室。
 
-把趙個案的案家改到你現在的位置：
+把案家改到你現在的位置：
 
 1. 手機打開 Google 地圖，長按你目前的位置，上方會出現座標，例如 `23.97xxxx, 121.60xxxx`
-2. 在電腦執行（換成你的座標）：
-   ```powershell
-   sqlcmd -S "(localdb)\MSSQLLocalDB" -E -d CareTeach -Q "UPDATE Care_Schedule SET decLatitude=23.97xxxx, decLongitude=121.60xxxx WHERE chCaseName=N'趙個案'"
-   ```
+2. 在 SSMS 開啟 `db\02-set-coordinates.sql`，把第 2 段的座標換成你的座標、案號換成你的個案，執行
 3. 回到手機再按一次打卡 → ✅ 成功
 
 > 室內 GPS 誤差可能超過 30 公尺。如果還是太遠，可以到窗邊再試，或是把 `appsettings.json` 的 `MaxDistanceMeters` 暫時調大（改完要重新啟動後端）。
-> 重新執行 `02-reset-demo.sql` 時，座標會變回示範座標。
+> 改了座標之後，電腦上用假 GPS 打卡就會變成「距離太遠」。要回到電腦測試時，再把座標設回 `23.993600, 121.601200`。
 
 ## 步驟 5：試試「還沒綁定」的情況
 
-1. 把自己的綁定拿掉：
-   ```powershell
-   sqlcmd -S "(localdb)\MSSQLLocalDB" -E -d CareTeach -Q "UPDATE Care_LineBind SET chEmpNo=NULL, chEmpName=NULL"
+1. 在 SSMS 把自己的綁定拿掉：
+   ```sql
+   USE DB_BAMBOO;
+   UPDATE Care_LineBind SET chEmpNo = NULL, chEmpName = NULL WHERE chLineUserId = '你的U開頭代碼';
    ```
 2. 手機重新打開 LIFF → ✅ 顯示「尚未綁定員工帳號，請把下方代碼提供給管理員」和你的代碼
    - 這是後端回傳 **403**，前端把訊息顯示出來（`App.jsx`）

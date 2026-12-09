@@ -115,21 +115,24 @@ https://你的名字.ngrok-free.app  ──ngrok 通道──▶  你筆電的 l
 1. Messaging API 分頁上方有 **QR code**，用手機 LINE 掃描，加入好友
 2. ✅ Bot 會回兩則訊息：歡迎詞，以及一串 `U` 開頭的代碼，也就是你的 **LINE userId**
 
-這時候資料庫已經多了一筆「還沒綁定」的資料：
+這時候資料庫已經多了一筆「還沒綁定」的資料。在 SSMS 執行：
 
-```powershell
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -d CareTeach -Q "SELECT * FROM Care_LineBind"
+```sql
+USE DB_BAMBOO;
+SELECT * FROM Care_LineBind;
 ```
 
 `chEmpNo` 是 `NULL`，表示系統還不知道這個 LINE 帳號是哪一位居服員。
 
-3. 你現在是「管理員」，幫自己綁定成 066001：
+3. 你現在是「管理員」，幫自己綁定成第 1 堂排班的那位居服員（就是 `appsettings.Development.json` 的 `DevEmpNo`）：
 
-```powershell
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -d CareTeach -Q "UPDATE Care_LineBind SET chEmpNo='066001', chEmpName=N'你的名字' WHERE chLineUserId='貼上你的U開頭代碼'"
+```sql
+UPDATE Care_LineBind
+SET chEmpNo = '你的居服員編號', chEmpName = N'你的名字'
+WHERE chLineUserId = '貼上你的U開頭代碼';
 ```
 
-4. 在 LINE 傳 `綁定` → ✅ 回覆「您已綁定員工編號 066001…」
+4. 在 LINE 傳 `綁定` → ✅ 回覆「您已綁定員工編號 xxxxxx…」
 5. 傳 `今日紀錄` → ✅ 回覆今天的班表和打卡狀態
 6. 隨便傳一句話 → 回覆可以使用的指令
 
@@ -162,5 +165,5 @@ sqlcmd -S "(localdb)\MSSQLLocalDB" -E -d CareTeach -Q "UPDATE Care_LineBind SET 
 | Bot 完全沒反應 | 檢查 ngrok、前端、後端三個終端機都開著；Webhook 的 **Use webhook** 有打開 |
 | Bot 回了兩則，其中一則是罐頭訊息 | 去關掉 Official Account Manager 的「自動回應訊息」 |
 | 傳「今日紀錄」回覆「尚未綁定」 | `UPDATE` 的 userId 貼錯，或還沒執行 `UPDATE` |
-| 今日紀錄沒有班 | 示範班表過期，重新執行 `db/02-reset-demo.sql` |
+| 今日紀錄沒有班 | 今天還沒排班。到個案管理系統排今天的班，再用 `db\03-check-schedule.sql` 確認 |
 | ngrok 顯示 `ERR_NGROK_3200` 或類似錯誤 | 網域打錯，或沒有執行 `add-authtoken` |
