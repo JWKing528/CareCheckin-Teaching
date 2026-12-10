@@ -9,3 +9,6 @@ obj/
 .claude/
 *.user
 .env.local
+
+# 維護者個人筆記（Claude Code）
+CLAUDE.local.md
