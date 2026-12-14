@@ -83,6 +83,10 @@ https://你的名字.ngrok-free.app  ──ngrok 通道──▶  你筆電的 l
      ngrok config add-authtoken 你的authtoken
      ```
    - 左邊 **Domains** → 建立一個免費網域，例如 `xxxx.ngrok-free.app`。**這個網域以後都不會變**
+> [!CAUTION]
+> **🆕 開 ngrok 之前先確認 Vite 版本**：在 `frontend` 資料夾執行 `npm ls vite`，版本要是 **8.2.5 以上**。
+> 如果不是，先照 [02 第一次執行](02-第一次執行.md) 最後的「🆕 更新程式碼（安全性更新）」更新。舊版 Vite 開到網路上會有安全漏洞。
+
 3. 在 VS Code 再開**一個新的終端機**（按終端機右上角的 **+**；前端那個終端機和 Visual Studio 的後端都不要關）：
    ```powershell
    ngrok http 5173 --url=https://你的網域.ngrok-free.app
